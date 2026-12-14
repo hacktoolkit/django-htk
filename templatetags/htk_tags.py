@@ -14,6 +14,8 @@ from django.template import (
     Template,
 )
 from django.template.defaultfilters import stringfilter
+from django.templatetags.static import static
+from django.utils.html import format_html
 from django.urls import reverse
 from django.utils.safestring import (
     SafeText,
@@ -25,7 +27,6 @@ from htk.compat import (
     b64decode,
     b64encode,
 )
-
 
 register = template.Library()
 
@@ -327,49 +328,72 @@ def localize(key=None, locale='en-US'):
 # Load Assets
 
 
+def _versioned_asset_url(context, url):
+    """Use the deployment version without losing query values or fragments."""
+    version = context.get('asset_version')
+    if not version:
+        return str(url)
+    from htk.utils.urls import build_updated_url_with_query_params
+    return build_updated_url_with_query_params(
+        str(url), {'v': str(version)}, keep_blank_values=True
+    )
+
+
+@register.simple_tag(takes_context=True)
+def loadstatic(context, path):
+    """Resolve a Django static-storage path and return its versioned URL."""
+    return _versioned_asset_url(context, static(path))
+
+
+def _stylesheet(url, rel='stylesheet', media=None):
+    media_attr = format_html(' media="{}"', media) if media else ''
+    return format_html(
+        '<link type="text/css" rel="{}" href="{}"{} />',
+        rel,
+        url,
+        media_attr,
+    )
+
+
+@register.simple_tag(takes_context=True)
+def loadcss(context, css_file_path, media=None):
+    """Include an already-resolved CSS URL with the deployment asset version."""
+    return _stylesheet(
+        _versioned_asset_url(context, css_file_path), media=media
+    )
+
+
 @register.simple_tag(takes_context=True)
 def lesscss(context, css_file_path_base, media=None):
-    """Determine whether to use LESS compilation on-the-fly or CSS files, and includes the appropriate one"""
-    media = 'media="%s" ' % media if media else ''
-    values = {
-        'css_rel': context.get('css_rel', 'stylesheet'),
-        'css_ext': context.get('css_ext', 'css'),
-        'css_file_path_base': css_file_path_base,
-        'media': media,
-    }
-    html = (
-        '<link type="text/css" rel="%(css_rel)s" href="%(css_file_path_base)s.%(css_ext)s" %(media)s/>'
-        % values
+    """Include versioned LESS/CSS, preserving the existing extension/rel context."""
+    parts = urllib.parse.urlsplit(str(css_file_path_base))
+    url = urllib.parse.urlunsplit(
+        parts._replace(
+            path=parts.path + '.' + str(context.get('css_ext', 'css'))
+        )
     )
-    html = mark_safe(html)
-    return html
+    return _stylesheet(
+        _versioned_asset_url(context, url),
+        rel=context.get('css_rel', 'stylesheet'),
+        media=media,
+    )
 
 
 @register.simple_tag(takes_context=True)
-def loadjs(context, js_file_path, jsx=False):
-    """Include a JS file and append a static asset version string"""
-    asset_version = context.get('asset_version')
-    if asset_version:
-        asset_version_str = '?v=%s' % asset_version
-    else:
-        asset_version_str = ''
-    values = {
-        'script_type': 'text/babel' if jsx else 'text/javascript',
-        'js_file_path': js_file_path,
-        'asset_version_str': asset_version_str,
-    }
-    html = (
-        '<script type="%(script_type)s" src="%(js_file_path)s%(asset_version_str)s"></script>'
-        % values
+def loadjs(context, js_file_path, jsx=False, defer=False):
+    """Include versioned JS; defer is opt-in and existing calls stay blocking."""
+    return format_html(
+        '<script type="{}" src="{}"{}></script>',
+        'text/babel' if jsx else 'text/javascript',
+        _versioned_asset_url(context, js_file_path),
+        mark_safe(' defer') if defer else '',
     )
-    html = mark_safe(html)
-    return html
 
 
 @register.simple_tag(takes_context=True)
-def loadjsx(context, js_file_path):
-    html = loadjs(context, js_file_path, jsx=True)
-    return html
+def loadjsx(context, js_file_path, defer=False):
+    """Include versioned JSX, optionally deferred."""
+    return loadjs(context, js_file_path, jsx=True, defer=defer)
 
 
 ##

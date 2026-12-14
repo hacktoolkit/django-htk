@@ -62,12 +62,50 @@ Django template filters and tags for common operations.
 
 ### Asset Versions
 
-```django
-<!-- Include CSS with version -->
-{% lesscss "main.css" %}
+All asset tags use `asset_version` from the template context. HTK's normal
+view helpers supply it; the deployment asset-version update script refreshes
+it. A missing/empty version leaves URLs unversioned.
 
-<!-- Include JS with version -->
-{% loadjs "app.js" %}
+```django
+{% load static htk_tags %}
+
+<!-- A versioned URL for any asset, resolved through Django static storage -->
+{% loadstatic "images/logo.svg" as logo_url %}
+<img src="{{ logo_url }}" alt="Logo">
+
+<!-- CSS/JS loaders accept URLs, preserving their existing path semantics -->
+{% static "app/site.css" as css_url %}
+{% loadcss css_url %}
+{% static "app/site.js" as js_url %}
+{% loadjs js_url defer=True %}
+
+<!-- Optional media and JSX -->
+{% loadcss "/static/app/print.css" media="print" %}
+{% loadjsx "/static/app/widget.jsx" defer=True %}
+
+<!-- LESS/CSS takes an extensionless URL, as before -->
+{% lesscss "/static/app/site" %}
+```
+
+- `loadstatic` returns a URL rather than an HTML element and honors Django's
+  configured static storage (including CDN/hashed URLs). Pass a storage-relative
+  path, just as with Django's `static` tag.
+- `loadcss` and `loadjs` accept an already-resolved URL. Do not pass `loadstatic`
+  output to these loaders just to add a second version; use `static` as above.
+- `lesscss` retains `css_ext` (default `css`), `css_rel` (default `stylesheet`),
+  and optional `media`. It now appends the deployment version too. Do not include
+  `.css` in its input, or the extension would be appended twice.
+- Existing `loadjs`/`loadjsx` calls remain synchronous unless `defer=True` is
+  explicitly supplied. The existing positional `jsx` argument to `loadjs`
+  retains its meaning.
+- URL queries and fragments are preserved, including repeated/blank query
+  values. An existing `v` parameter is replaced, not duplicated. Versions are
+  URL-encoded, and generated HTML attributes are escaped.
+
+Focused tests in a configured host project:
+
+```bash
+python manage.py test htk.templatetags.test_assets
 ```
 
 ### Template Rendering
