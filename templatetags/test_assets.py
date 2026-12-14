@@ -183,3 +183,110 @@ class AssetTagTests(SimpleTestCase):
                 ],
                 ['/app.css?v=' + version, '/app.js?v=' + version],
             )
+
+    @override_settings(STATIC_URL='/assets/')
+    def test_inline_static_paths_and_options_in_templates(self):
+        for tag, attr, options in (
+            ('loadcss', 'href', 'media="print"'),
+            ('loadjs', 'src', 'defer=True'),
+            ('loadjsx', 'src', 'defer=True'),
+        ):
+            with self.subTest(tag=tag):
+                html = self.render(
+                    '{% ' + tag + ' path static=True ' + options + ' %}',
+                    {'path': 'app/site.js', 'asset_version': '42'},
+                )
+                attrs = Element(html).elements[0][1]
+                self.assertEqual(attrs[attr], '/assets/app/site.js?v=42')
+                if tag == 'loadcss':
+                    self.assertEqual(attrs['media'], 'print')
+                else:
+                    self.assertIn('defer', attrs)
+                    self.assertEqual(
+                        attrs['type'],
+                        'text/babel' if tag == 'loadjsx' else 'text/javascript',
+                    )
+
+    def test_url_mode_never_invokes_static_resolution(self):
+        for tag, attr in (
+            ('loadcss', 'href'),
+            ('loadjs', 'src'),
+            ('loadjsx', 'src'),
+        ):
+            for option in ('', ' static=False'):
+                for url in (
+                    'relative.js',
+                    '/static/app.js',
+                    'https://cdn.example.org/app.js',
+                    '//cdn.example.org/app.js',
+                ):
+                    with self.subTest(tag=tag, option=option, url=url):
+                        with patch(
+                            'htk.templatetags.htk_tags.static'
+                        ) as resolver:
+                            html = self.render(
+                                '{% ' + tag + ' path' + option + ' %}',
+                                {'path': url, 'asset_version': 'v2'},
+                            )
+                            self.assertEqual(
+                                Element(html).elements[0][1][attr],
+                                url + '?v=v2',
+                            )
+                            resolver.assert_not_called()
+
+    @override_settings(INSTALLED_APPS=['django.contrib.staticfiles'])
+    def test_inline_static_uses_storage_url_before_versioning(self):
+        resolved = (
+            'https://cdn.example.org/app.abc123.js?x=1&x=2&empty=&v=old#module'
+        )
+        for tag, attr in (
+            ('loadcss', 'href'),
+            ('loadjs', 'src'),
+            ('loadjsx', 'src'),
+        ):
+            for version in ('release-2', None, ''):
+                with self.subTest(tag=tag, version=version):
+                    with patch(
+                        'django.contrib.staticfiles.storage.staticfiles_storage.url',
+                        return_value=resolved,
+                    ) as resolver:
+                        html = self.render(
+                            '{% ' + tag + ' "app.js" static=True %}',
+                            {'asset_version': version},
+                        )
+                        resolver.assert_called_once_with('app.js')
+                    url = Element(html).elements[0][1][attr]
+                    if version:
+                        parts = urlsplit(url)
+                        self.assertEqual(parts.netloc, 'cdn.example.org')
+                        self.assertEqual(parts.path, '/app.abc123.js')
+                        self.assertEqual(parts.fragment, 'module')
+                        self.assertEqual(
+                            parse_qs(parts.query, keep_blank_values=True),
+                            {'x': ['1', '2'], 'empty': [''], 'v': [version]},
+                        )
+                    else:
+                        self.assertEqual(url, resolved)
+
+    def test_inline_static_escapes_storage_urls(self):
+        for tag, attr in (
+            ('loadcss', 'href'),
+            ('loadjs', 'src'),
+            ('loadjsx', 'src'),
+        ):
+            with patch(
+                'htk.templatetags.htk_tags.static',
+                return_value='/asset.js" onload="bad',
+            ):
+                html = self.render('{% ' + tag + ' "app.js" static=True %}')
+            elements = Element(html).elements
+            self.assertEqual(len(elements), 1)
+            self.assertEqual(elements[0][1][attr], '/asset.js" onload="bad')
+            self.assertNotIn('onload', elements[0][1])
+
+    def test_legacy_positional_options_are_unchanged(self):
+        self.assertIn('media="print"', htk_tags.loadcss({}, '/a.css', 'print'))
+        self.assertEqual(
+            htk_tags.loadjs({}, '/a.jsx', True, True),
+            htk_tags.loadjsx({}, '/a.jsx', True),
+        )
