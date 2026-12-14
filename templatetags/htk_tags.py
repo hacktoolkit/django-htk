@@ -334,6 +334,7 @@ def _versioned_asset_url(context, url):
     if not version:
         return str(url)
     from htk.utils.urls import build_updated_url_with_query_params
+
     return build_updated_url_with_query_params(
         str(url), {'v': str(version)}, keep_blank_values=True
     )
@@ -356,11 +357,14 @@ def _stylesheet(url, rel='stylesheet', media=None):
 
 
 @register.simple_tag(takes_context=True)
-def loadcss(context, css_file_path, media=None):
-    """Include an already-resolved CSS URL with the deployment asset version."""
-    return _stylesheet(
-        _versioned_asset_url(context, css_file_path), media=media
+def loadcss(context, css_file_path, media=None, *, static=False):
+    """Include versioned CSS, optionally resolving a Django static path."""
+    url = (
+        loadstatic(context, css_file_path)
+        if static
+        else _versioned_asset_url(context, css_file_path)
     )
+    return _stylesheet(url, media=media)
 
 
 @register.simple_tag(takes_context=True)
@@ -380,20 +384,25 @@ def lesscss(context, css_file_path_base, media=None):
 
 
 @register.simple_tag(takes_context=True)
-def loadjs(context, js_file_path, jsx=False, defer=False):
-    """Include versioned JS; defer is opt-in and existing calls stay blocking."""
+def loadjs(context, js_file_path, jsx=False, defer=False, *, static=False):
+    """Include versioned JS; static resolution and defer are opt-in."""
+    url = (
+        loadstatic(context, js_file_path)
+        if static
+        else _versioned_asset_url(context, js_file_path)
+    )
     return format_html(
         '<script type="{}" src="{}"{}></script>',
         'text/babel' if jsx else 'text/javascript',
-        _versioned_asset_url(context, js_file_path),
+        url,
         mark_safe(' defer') if defer else '',
     )
 
 
 @register.simple_tag(takes_context=True)
-def loadjsx(context, js_file_path, defer=False):
+def loadjsx(context, js_file_path, defer=False, *, static=False):
     """Include versioned JSX, optionally deferred."""
-    return loadjs(context, js_file_path, jsx=True, defer=defer)
+    return loadjs(context, js_file_path, jsx=True, defer=defer, static=static)
 
 
 ##

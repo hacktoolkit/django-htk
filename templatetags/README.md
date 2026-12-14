@@ -73,7 +73,12 @@ it. A missing/empty version leaves URLs unversioned.
 {% loadstatic "images/logo.svg" as logo_url %}
 <img src="{{ logo_url }}" alt="Logo">
 
-<!-- CSS/JS loaders accept URLs, preserving their existing path semantics -->
+<!-- Resolve storage-relative paths inline (including CDN/hashed URLs) -->
+{% loadcss "app/site.css" static=True %}
+{% loadjs "app/site.js" static=True defer=True %}
+{% loadjsx "app/widget.jsx" static=True defer=True %}
+
+<!-- Without static=True, loaders still accept already-resolved URLs -->
 {% static "app/site.css" as css_url %}
 {% loadcss css_url %}
 {% static "app/site.js" as js_url %}
@@ -90,8 +95,14 @@ it. A missing/empty version leaves URLs unversioned.
 - `loadstatic` returns a URL rather than an HTML element and honors Django's
   configured static storage (including CDN/hashed URLs). Pass a storage-relative
   path, just as with Django's `static` tag.
-- `loadcss` and `loadjs` accept an already-resolved URL. Do not pass `loadstatic`
-  output to these loaders just to add a second version; use `static` as above.
+- `loadcss`, `loadjs`, and `loadjsx` accept an already-resolved URL by default.
+  Omitting `static` (or passing `static=False`) preserves that behavior, including
+  absolute/external URLs. With `static=True`, pass a storage-relative path, not
+  a `/static/` URL: Django resolves it before deployment versioning is applied.
+  This keyword-only option avoids a separate `{% static ... as ... %}` step;
+  only `{% load htk_tags %}` is needed for the inline form.
+- `loadstatic` and `lesscss` retain their existing behavior; the new option is
+  supported only by `loadcss`, `loadjs`, and `loadjsx`.
 - `lesscss` retains `css_ext` (default `css`), `css_rel` (default `stylesheet`),
   and optional `media`. It now appends the deployment version too. Do not include
   `.css` in its input, or the extension would be appended twice.
