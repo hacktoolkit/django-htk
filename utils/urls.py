@@ -13,7 +13,6 @@ from django.urls import reverse
 from htk.utils import htk_setting
 from htk.utils.request import get_current_request
 
-
 # isort: off
 
 
@@ -58,7 +57,9 @@ def build_url_with_query_params(base_url, query_params):
     return url
 
 
-def build_updated_url_with_query_params(raw_url, query_params):
+def build_updated_url_with_query_params(
+    raw_url, query_params, keep_blank_values=False
+):
     """
     Split the URL into parts so that `query_params` can be merged
 
@@ -79,7 +80,9 @@ def build_updated_url_with_query_params(raw_url, query_params):
         raw_url
     )
 
-    amended_query_params = urllib.parse.parse_qs(query_string)
+    amended_query_params = urllib.parse.parse_qs(
+        query_string, keep_blank_values=keep_blank_values
+    )
     amended_query_params.update(query_params)
     amended_query_string = urllib.parse.urlencode(
         amended_query_params, doseq=True
