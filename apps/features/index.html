@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3296,22 +3296,22 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">htk.apps.features.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_feature_flag</span>
 
 <span class="c1"># Check if feature is enabled for user</span>
-<span class="k">if</span> <span class="n">get_feature_flag</span><span class="p">(</span><span class="s1">&#39;new_dashboard&#39;</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;new_dashboard.html&#39;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">get_feature_flag</span><span class="p">(</span><span class="s1">'new_dashboard'</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'new_dashboard.html'</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;old_dashboard.html&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'old_dashboard.html'</span><span class="p">)</span>
 
 <span class="c1"># Check global feature</span>
-<span class="k">if</span> <span class="n">get_feature_flag</span><span class="p">(</span><span class="s1">&#39;maintenance_mode&#39;</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">&#39;/maintenance/&#39;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">get_feature_flag</span><span class="p">(</span><span class="s1">'maintenance_mode'</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'/maintenance/'</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="create-feature-flags">Create Feature Flags<a class="headerlink" href="#create-feature-flags" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">htk.apps.features.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeatureFlag</span>
 
 <span class="c1"># Global flag</span>
 <span class="n">flag</span> <span class="o">=</span> <span class="n">FeatureFlag</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;new_checkout&#39;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s1">&#39;New checkout flow&#39;</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s1">'new_checkout'</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s1">'New checkout flow'</span><span class="p">,</span>
     <span class="n">is_active</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 
@@ -3326,12 +3326,12 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">htk.apps.features.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">assign_variant</span>
 
 <span class="c1"># Assign user to variant</span>
-<span class="n">variant</span> <span class="o">=</span> <span class="n">assign_variant</span><span class="p">(</span><span class="s1">&#39;new_ui_test&#39;</span><span class="p">,</span> <span class="n">user</span><span class="p">)</span>
+<span class="n">variant</span> <span class="o">=</span> <span class="n">assign_variant</span><span class="p">(</span><span class="s1">'new_ui_test'</span><span class="p">,</span> <span class="n">user</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="n">variant</span> <span class="o">==</span> <span class="s1">&#39;control&#39;</span><span class="p">:</span>
-    <span class="n">template</span> <span class="o">=</span> <span class="s1">&#39;ui/control.html&#39;</span>
+<span class="k">if</span> <span class="n">variant</span> <span class="o">==</span> <span class="s1">'control'</span><span class="p">:</span>
+    <span class="n">template</span> <span class="o">=</span> <span class="s1">'ui/control.html'</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">template</span> <span class="o">=</span> <span class="s1">&#39;ui/new.html&#39;</span>
+    <span class="n">template</span> <span class="o">=</span> <span class="s1">'ui/new.html'</span>
 
 <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">template</span><span class="p">)</span>
 </code></pre></div>
@@ -3345,7 +3345,7 @@
 <p>Feature flags are automatically cached:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">htk.apps.features.cachekeys</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeatureFlagCache</span>
 
-<span class="n">cache</span> <span class="o">=</span> <span class="n">FeatureFlagCache</span><span class="p">(</span><span class="s1">&#39;feature_name&#39;</span><span class="p">)</span>
+<span class="n">cache</span> <span class="o">=</span> <span class="n">FeatureFlagCache</span><span class="p">(</span><span class="s1">'feature_name'</span><span class="p">)</span>
 <span class="n">cache</span><span class="o">.</span><span class="n">invalidate_cache</span><span class="p">()</span>  <span class="c1"># Refresh when flag changes</span>
 </code></pre></div>
 <h2 id="best-practices">Best Practices<a class="headerlink" href="#best-practices" title="Permanent link">&para;</a></h2>
@@ -3367,7 +3367,7 @@
 </ol>
 <h2 id="integration-examples">Integration Examples<a class="headerlink" href="#integration-examples" title="Permanent link">&para;</a></h2>
 <h3 id="in-templates">In Templates<a class="headerlink" href="#in-templates" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">{%</span> <span class="k">if</span> <span class="nv">feature_flag</span> <span class="s1">&#39;new_dashboard&#39;</span> <span class="cp">%}</span>
+<div class="highlight"><pre><span></span><code><span class="cp">{%</span> <span class="k">if</span> <span class="nv">feature_flag</span> <span class="s1">'new_dashboard'</span> <span class="cp">%}</span>
 <span class="x">  &lt;!-- New dashboard content --&gt;</span>
 <span class="cp">{%</span> <span class="k">else</span> <span class="cp">%}</span>
 <span class="x">  &lt;!-- Legacy dashboard content --&gt;</span>
@@ -3375,11 +3375,11 @@
 </code></pre></div>
 <h3 id="in-tests">In Tests<a class="headerlink" href="#in-tests" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_new_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-    <span class="n">flag</span> <span class="o">=</span> <span class="n">FeatureFlag</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;test_feature&#39;</span><span class="p">,</span> <span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">flag</span> <span class="o">=</span> <span class="n">FeatureFlag</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'test_feature'</span><span class="p">,</span> <span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">flag</span><span class="o">.</span><span class="n">enable_for_user</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
 
-    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;/dashboard/&#39;</span><span class="p">)</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">assertContains</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="s1">&#39;New feature&#39;</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'/dashboard/'</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertContains</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="s1">'New feature'</span><span class="p">)</span>
 </code></pre></div>
 
 
@@ -3440,10 +3440,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

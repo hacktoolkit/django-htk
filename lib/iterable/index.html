@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3066,7 +3066,7 @@
 <span class="n">client</span> <span class="o">=</span> <span class="n">get_iterable_api_client</span><span class="p">()</span>
 
 <span class="c1"># Track event</span>
-<span class="n">client</span><span class="o">.</span><span class="n">track_event</span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="s1">&#39;purchase&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mi">100</span><span class="p">})</span>
+<span class="n">client</span><span class="o">.</span><span class="n">track_event</span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="s1">'purchase'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'amount'</span><span class="p">:</span> <span class="mi">100</span><span class="p">})</span>
 
 <span class="c1"># Notify sign up</span>
 <span class="n">client</span><span class="o">.</span><span class="n">notify_sign_up</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
@@ -3079,19 +3079,19 @@
 </code></pre></div>
 <h2 id="common-operations">Common Operations<a class="headerlink" href="#common-operations" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># Get campaign/list/workflow IDs</span>
-<span class="n">campaign_id</span> <span class="o">=</span> <span class="n">get_campaign_id</span><span class="p">(</span><span class="s1">&#39;welcome_series&#39;</span><span class="p">)</span>
-<span class="n">list_id</span> <span class="o">=</span> <span class="n">get_list_id</span><span class="p">(</span><span class="s1">&#39;active_users&#39;</span><span class="p">)</span>
-<span class="n">workflow_id</span> <span class="o">=</span> <span class="n">get_workflow_id</span><span class="p">(</span><span class="s1">&#39;onboarding&#39;</span><span class="p">)</span>
+<span class="n">campaign_id</span> <span class="o">=</span> <span class="n">get_campaign_id</span><span class="p">(</span><span class="s1">'welcome_series'</span><span class="p">)</span>
+<span class="n">list_id</span> <span class="o">=</span> <span class="n">get_list_id</span><span class="p">(</span><span class="s1">'active_users'</span><span class="p">)</span>
+<span class="n">workflow_id</span> <span class="o">=</span> <span class="n">get_workflow_id</span><span class="p">(</span><span class="s1">'onboarding'</span><span class="p">)</span>
 
 <span class="c1"># Get person data</span>
-<span class="n">person</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_person</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s1">&#39;user@example.com&#39;</span><span class="p">)</span>
+<span class="n">person</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_person</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s1">'user@example.com'</span><span class="p">)</span>
 
 <span class="c1"># Get batch of people</span>
-<span class="n">people</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_persons</span><span class="p">([</span><span class="s1">&#39;user1@example.com&#39;</span><span class="p">,</span> <span class="s1">&#39;user2@example.com&#39;</span><span class="p">])</span>
+<span class="n">people</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_persons</span><span class="p">([</span><span class="s1">'user1@example.com'</span><span class="p">,</span> <span class="s1">'user2@example.com'</span><span class="p">])</span>
 </code></pre></div>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># settings.py</span>
-<span class="n">ITERABLE_API_KEY</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;ITERABLE_API_KEY&#39;</span><span class="p">)</span>
+<span class="n">ITERABLE_API_KEY</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'ITERABLE_API_KEY'</span><span class="p">)</span>
 </code></pre></div>
 
 
@@ -3152,10 +3152,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

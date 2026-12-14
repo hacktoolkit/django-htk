@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3069,7 +3069,7 @@
 <span class="p">)</span>
 
 <span class="c1"># Create book</span>
-<span class="n">book</span> <span class="o">=</span> <span class="n">AbstractBibleBook</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Genesis&#39;</span><span class="p">,</span> <span class="n">abbreviation</span><span class="o">=</span><span class="s1">&#39;Gen&#39;</span><span class="p">)</span>
+<span class="n">book</span> <span class="o">=</span> <span class="n">AbstractBibleBook</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Genesis'</span><span class="p">,</span> <span class="n">abbreviation</span><span class="o">=</span><span class="s1">'Gen'</span><span class="p">)</span>
 
 <span class="c1"># Create chapter</span>
 <span class="n">chapter</span> <span class="o">=</span> <span class="n">AbstractBibleChapter</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">book</span><span class="o">=</span><span class="n">book</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -3078,7 +3078,7 @@
 <span class="n">verse</span> <span class="o">=</span> <span class="n">AbstractBibleVerse</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
     <span class="n">chapter</span><span class="o">=</span><span class="n">chapter</span><span class="p">,</span>
     <span class="n">number</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">text</span><span class="o">=</span><span class="s1">&#39;In the beginning God created the heavens and the earth.&#39;</span>
+    <span class="n">text</span><span class="o">=</span><span class="s1">'In the beginning God created the heavens and the earth.'</span>
 <span class="p">)</span>
 
 <span class="c1"># Create passage (multiple verses)</span>
@@ -3094,10 +3094,10 @@
 <div class="highlight"><pre><span></span><code><span class="c1"># Get scripture references</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">htk.apps.bible.utils.references</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_scripture_references_compact</span>
 
-<span class="n">refs</span> <span class="o">=</span> <span class="n">get_scripture_references_compact</span><span class="p">(</span><span class="s1">&#39;John 3:16&#39;</span><span class="p">)</span>
+<span class="n">refs</span> <span class="o">=</span> <span class="n">get_scripture_references_compact</span><span class="p">(</span><span class="s1">'John 3:16'</span><span class="p">)</span>
 
 <span class="c1"># Query verses</span>
-<span class="n">john</span> <span class="o">=</span> <span class="n">AbstractBibleBook</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">abbreviation</span><span class="o">=</span><span class="s1">&#39;John&#39;</span><span class="p">)</span>
+<span class="n">john</span> <span class="o">=</span> <span class="n">AbstractBibleBook</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">abbreviation</span><span class="o">=</span><span class="s1">'John'</span><span class="p">)</span>
 <span class="n">chapter3</span> <span class="o">=</span> <span class="n">john</span><span class="o">.</span><span class="n">chapters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">number</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">verse16</span> <span class="o">=</span> <span class="n">chapter3</span><span class="o">.</span><span class="n">verses</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">number</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
 </code></pre></div>
@@ -3167,10 +3167,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

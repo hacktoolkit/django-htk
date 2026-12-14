@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3363,20 +3363,20 @@
 
 <span class="c1"># Create base string</span>
 <span class="n">base_string</span> <span class="o">=</span> <span class="n">AbstractLocalizableString</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-    <span class="n">key</span><span class="o">=</span><span class="s1">&#39;greeting&#39;</span><span class="p">,</span>
-    <span class="n">default_value</span><span class="o">=</span><span class="s1">&#39;Hello&#39;</span>
+    <span class="n">key</span><span class="o">=</span><span class="s1">'greeting'</span><span class="p">,</span>
+    <span class="n">default_value</span><span class="o">=</span><span class="s1">'Hello'</span>
 <span class="p">)</span>
 
 <span class="c1"># Add translation</span>
-<span class="n">base_string</span><span class="o">.</span><span class="n">add_translation</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s1">&#39;es&#39;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s1">&#39;Hola&#39;</span><span class="p">)</span>
-<span class="n">base_string</span><span class="o">.</span><span class="n">add_translation</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s1">&#39;fr&#39;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s1">&#39;Bonjour&#39;</span><span class="p">)</span>
+<span class="n">base_string</span><span class="o">.</span><span class="n">add_translation</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s1">'es'</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s1">'Hola'</span><span class="p">)</span>
+<span class="n">base_string</span><span class="o">.</span><span class="n">add_translation</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s1">'fr'</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s1">'Bonjour'</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="look-up-translations">Look Up Translations<a class="headerlink" href="#look-up-translations" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">htk.apps.i18n.utils.general</span><span class="w"> </span><span class="kn">import</span> <span class="n">lookup_localization</span>
 
 <span class="c1"># Get translated string</span>
-<span class="n">greeting</span> <span class="o">=</span> <span class="n">lookup_localization</span><span class="p">(</span><span class="s1">&#39;greeting&#39;</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s1">&#39;es&#39;</span><span class="p">)</span>
-<span class="c1"># Returns &#39;Hola&#39; or default if not found</span>
+<span class="n">greeting</span> <span class="o">=</span> <span class="n">lookup_localization</span><span class="p">(</span><span class="s1">'greeting'</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s1">'es'</span><span class="p">)</span>
+<span class="c1"># Returns 'Hola' or default if not found</span>
 </code></pre></div>
 <h3 id="retrieve-all-strings">Retrieve All Strings<a class="headerlink" href="#retrieve-all-strings" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">htk.apps.i18n.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">retrieve_all_strings</span>
@@ -3384,10 +3384,10 @@
 <span class="c1"># Get all translations for all languages</span>
 <span class="n">all_strings</span> <span class="o">=</span> <span class="n">retrieve_all_strings</span><span class="p">()</span>
 <span class="c1"># {</span>
-<span class="c1">#     &#39;greeting&#39;: {</span>
-<span class="c1">#         &#39;en&#39;: &#39;Hello&#39;,</span>
-<span class="c1">#         &#39;es&#39;: &#39;Hola&#39;,</span>
-<span class="c1">#         &#39;fr&#39;: &#39;Bonjour&#39;</span>
+<span class="c1">#     'greeting': {</span>
+<span class="c1">#         'en': 'Hello',</span>
+<span class="c1">#         'es': 'Hola',</span>
+<span class="c1">#         'fr': 'Bonjour'</span>
 <span class="c1">#     }</span>
 <span class="c1"># }</span>
 </code></pre></div>
@@ -3411,15 +3411,15 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">htk.apps.i18n.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_strings</span>
 
 <span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;greeting&#39;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">&#39;en&#39;</span><span class="p">:</span> <span class="s1">&#39;Hello&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;es&#39;</span><span class="p">:</span> <span class="s1">&#39;Hola&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;fr&#39;</span><span class="p">:</span> <span class="s1">&#39;Bonjour&#39;</span>
+    <span class="s1">'greeting'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'en'</span><span class="p">:</span> <span class="s1">'Hello'</span><span class="p">,</span>
+        <span class="s1">'es'</span><span class="p">:</span> <span class="s1">'Hola'</span><span class="p">,</span>
+        <span class="s1">'fr'</span><span class="p">:</span> <span class="s1">'Bonjour'</span>
     <span class="p">},</span>
-    <span class="s1">&#39;goodbye&#39;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">&#39;en&#39;</span><span class="p">:</span> <span class="s1">&#39;Goodbye&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;es&#39;</span><span class="p">:</span> <span class="s1">&#39;Adiós&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;fr&#39;</span><span class="p">:</span> <span class="s1">&#39;Au revoir&#39;</span>
+    <span class="s1">'goodbye'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'en'</span><span class="p">:</span> <span class="s1">'Goodbye'</span><span class="p">,</span>
+        <span class="s1">'es'</span><span class="p">:</span> <span class="s1">'Adiós'</span><span class="p">,</span>
+        <span class="s1">'fr'</span><span class="p">:</span> <span class="s1">'Au revoir'</span>
     <span class="p">}</span>
 <span class="p">}</span>
 
@@ -3436,18 +3436,18 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">htk.apps.i18n.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">look_up_supported_languages</span>
 
 <span class="n">languages</span> <span class="o">=</span> <span class="n">look_up_supported_languages</span><span class="p">()</span>
-<span class="c1"># [&#39;en&#39;, &#39;es&#39;, &#39;fr&#39;, &#39;de&#39;, &#39;ja&#39;, &#39;zh&#39;]</span>
+<span class="c1"># ['en', 'es', 'fr', 'de', 'ja', 'zh']</span>
 </code></pre></div>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># settings.py</span>
-<span class="n">LANGUAGE_CODE</span> <span class="o">=</span> <span class="s1">&#39;en&#39;</span>
+<span class="n">LANGUAGE_CODE</span> <span class="o">=</span> <span class="s1">'en'</span>
 <span class="n">LANGUAGES</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s1">&#39;en&#39;</span><span class="p">,</span> <span class="s1">&#39;English&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;es&#39;</span><span class="p">,</span> <span class="s1">&#39;Spanish&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;fr&#39;</span><span class="p">,</span> <span class="s1">&#39;French&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;de&#39;</span><span class="p">,</span> <span class="s1">&#39;German&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;ja&#39;</span><span class="p">,</span> <span class="s1">&#39;Japanese&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;zh&#39;</span><span class="p">,</span> <span class="s1">&#39;Simplified Chinese&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'en'</span><span class="p">,</span> <span class="s1">'English'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'es'</span><span class="p">,</span> <span class="s1">'Spanish'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'fr'</span><span class="p">,</span> <span class="s1">'French'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'de'</span><span class="p">,</span> <span class="s1">'German'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'ja'</span><span class="p">,</span> <span class="s1">'Japanese'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'zh'</span><span class="p">,</span> <span class="s1">'Simplified Chinese'</span><span class="p">),</span>
 <span class="p">]</span>
 
 <span class="c1"># Supported for i18n app</span>
@@ -3473,14 +3473,14 @@
 </code></pre></div>
 <h2 id="integration-example">Integration Example<a class="headerlink" href="#integration-example" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">render_with_language</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
-    <span class="n">language</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">profile</span><span class="o">.</span><span class="n">language</span> <span class="ow">or</span> <span class="s1">&#39;en&#39;</span>
+    <span class="n">language</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">profile</span><span class="o">.</span><span class="n">language</span> <span class="ow">or</span> <span class="s1">'en'</span>
 
     <span class="n">context</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">&#39;greeting&#39;</span><span class="p">:</span> <span class="n">lookup_localization</span><span class="p">(</span><span class="s1">&#39;greeting&#39;</span><span class="p">,</span> <span class="n">language</span><span class="p">),</span>
-        <span class="s1">&#39;welcome&#39;</span><span class="p">:</span> <span class="n">lookup_localization</span><span class="p">(</span><span class="s1">&#39;welcome_message&#39;</span><span class="p">,</span> <span class="n">language</span><span class="p">),</span>
+        <span class="s1">'greeting'</span><span class="p">:</span> <span class="n">lookup_localization</span><span class="p">(</span><span class="s1">'greeting'</span><span class="p">,</span> <span class="n">language</span><span class="p">),</span>
+        <span class="s1">'welcome'</span><span class="p">:</span> <span class="n">lookup_localization</span><span class="p">(</span><span class="s1">'welcome_message'</span><span class="p">,</span> <span class="n">language</span><span class="p">),</span>
     <span class="p">}</span>
 
-    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;page.html&#39;</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'page.html'</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span>
 </code></pre></div>
 
 
@@ -3541,10 +3541,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
