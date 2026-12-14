@@ -3357,7 +3357,12 @@ it. A missing/empty version leaves URLs unversioned.</p>
 <span class="cp">{%</span> <span class="k">loadstatic</span> <span class="s2">"images/logo.svg"</span> <span class="k">as</span> <span class="nv">logo_url</span> <span class="cp">%}</span>
 <span class="x">&lt;img src="</span><span class="cp">{{</span> <span class="nv">logo_url</span> <span class="cp">}}</span><span class="x">" alt="Logo"&gt;</span>
 
-<span class="x">&lt;!-- CSS/JS loaders accept URLs, preserving their existing path semantics --&gt;</span>
+<span class="x">&lt;!-- Resolve storage-relative paths inline (including CDN/hashed URLs) --&gt;</span>
+<span class="cp">{%</span> <span class="k">loadcss</span> <span class="s2">"app/site.css"</span> <span class="nv">static</span><span class="o">=</span><span class="kp">True</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">loadjs</span> <span class="s2">"app/site.js"</span> <span class="nv">static</span><span class="o">=</span><span class="kp">True</span> <span class="nv">defer</span><span class="o">=</span><span class="kp">True</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">loadjsx</span> <span class="s2">"app/widget.jsx"</span> <span class="nv">static</span><span class="o">=</span><span class="kp">True</span> <span class="nv">defer</span><span class="o">=</span><span class="kp">True</span> <span class="cp">%}</span>
+
+<span class="x">&lt;!-- Without static=True, loaders still accept already-resolved URLs --&gt;</span>
 <span class="cp">{%</span> <span class="k">static</span> <span class="s2">"app/site.css"</span> <span class="k">as</span> <span class="nv">css_url</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">loadcss</span> <span class="nv">css_url</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">static</span> <span class="s2">"app/site.js"</span> <span class="k">as</span> <span class="nv">js_url</span> <span class="cp">%}</span>
@@ -3374,8 +3379,14 @@ it. A missing/empty version leaves URLs unversioned.</p>
 <li><code>loadstatic</code> returns a URL rather than an HTML element and honors Django's
   configured static storage (including CDN/hashed URLs). Pass a storage-relative
   path, just as with Django's <code>static</code> tag.</li>
-<li><code>loadcss</code> and <code>loadjs</code> accept an already-resolved URL. Do not pass <code>loadstatic</code>
-  output to these loaders just to add a second version; use <code>static</code> as above.</li>
+<li><code>loadcss</code>, <code>loadjs</code>, and <code>loadjsx</code> accept an already-resolved URL by default.
+  Omitting <code>static</code> (or passing <code>static=False</code>) preserves that behavior, including
+  absolute/external URLs. With <code>static=True</code>, pass a storage-relative path, not
+  a <code>/static/</code> URL: Django resolves it before deployment versioning is applied.
+  This keyword-only option avoids a separate <code>{% static ... as ... %}</code> step;
+  only <code>{% load htk_tags %}</code> is needed for the inline form.</li>
+<li><code>loadstatic</code> and <code>lesscss</code> retain their existing behavior; the new option is
+  supported only by <code>loadcss</code>, <code>loadjs</code>, and <code>loadjsx</code>.</li>
 <li><code>lesscss</code> retains <code>css_ext</code> (default <code>css</code>), <code>css_rel</code> (default <code>stylesheet</code>),
   and optional <code>media</code>. It now appends the deployment version too. Do not include
   <code>.css</code> in its input, or the extension would be appended twice.</li>
